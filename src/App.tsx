@@ -110,7 +110,30 @@ function Waitlist() {
       resetCheck();
     } catch { setMsg("Couldn't reach Canal. Please try again in a minute."); setState("error"); resetCheck(); }
   }
-  if (state === "done") return <p className="ok" role="status">You're on the list. We'll email you when your invite is ready.</p>;
+
+  const doneRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (state !== "done") return;
+    const card = doneRef.current;
+    if (!card) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    card.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+    card.focus();
+  }, [state]);
+
+  if (state === "done") {
+    return (
+      <div ref={doneRef} className="wl-done" tabIndex={-1} role="status" aria-live="polite">
+        <svg className="wl-check" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" />
+          <path d="M14 25.5l6.5 6.5L34 17" />
+        </svg>
+        <h3>You're on the list!</h3>
+        <p>We'll email you when your invite is ready.</p>
+        <p className="small">Keep an eye on your inbox (and spam folder).</p>
+      </div>
+    );
+  }
   return (
     <form className="wl" onSubmit={submit} noValidate={false}>
       <label>Your name<input name="name" required maxLength={80} autoComplete="name" /></label>
