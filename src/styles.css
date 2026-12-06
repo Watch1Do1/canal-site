@@ -51,6 +51,9 @@ nav .btn.small{padding:.45rem 1rem;color:#fff;min-height:0}
 .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 .ok{color:#065f46;font-weight:600}.err{color:#b91c1c}
 .foot{border-top:1px solid var(--border);margin-top:2rem;padding:1.5rem 0;color:var(--muted);background:var(--surface)}
+.philosophy{scroll-margin-top:4.5rem}
+.philosophy h3{font-size:1.15rem;letter-spacing:-.01em;margin:0 0 .75rem;color:var(--ink)}
+.philosophy p{max-width:42rem}
 .foot-brand{display:flex;align-items:center;gap:1rem}
 .skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem;z-index:10}
 .legal{padding:2rem 1.25rem}

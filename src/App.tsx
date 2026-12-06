@@ -2,7 +2,9 @@ import { useEffect, useRef, useState, FormEvent } from "react";
 import { APP_URL, API_BASE } from "./config";
 import { TURNSTILE_SITE_KEY, loadTurnstile } from "./turnstile";
 import { TestYourAi } from "./pages/TestYourAi";
-import { LegalPageView } from "./pages/Legal";
+import { AupPage, LegalPageView } from "./pages/Legal";
+import { SmsTermsPage } from "./pages/SmsTerms";
+import { BASIC_FAQS } from "./basicFaq";
 
 type Tier = { index: number; from: number; to: number; price: number };
 type Status = { open: boolean; spotsTaken: number; spotsLeft: number; currentTier: { index: number; price: number } | null; tiers: Tier[] };
@@ -40,11 +42,37 @@ function Header() {
 }
 
 function Footer() {
+  const path = window.location.pathname.replace(/\/+$/, "") || "/";
+  const home = path === "/";
   return (
     <footer className="foot">
+      {home && (
+        <section id="our-philosophy" className="wrap philosophy" aria-labelledby="our-philosophy-title">
+          <h2 id="our-philosophy-title">Our Philosophy</h2>
+          <h3>Your AI can change. Your connection shouldn’t have to.</h3>
+          <p>We’re building Canal to give people a steady way to reach you, even as the AI tools you choose evolve.</p>
+          <p>Useful AI assistance and unwanted spam aren’t the same experience. But calling something a personal assistant doesn’t remove the need to respect the person receiving its messages.</p>
+          <p>That’s why new communication features involve more than writing code. Alongside legal requirements, carriers and messaging providers have registration, verification, and consent requirements. Local-number texting uses <a href="https://www.twilio.com/docs/messaging/compliance/a2p-10dlc">A2P 10DLC registration</a>; toll-free texting uses <a href="https://www.twilio.com/docs/messaging/compliance/toll-free/console-onboarding">a separate verification process</a>. Neither replaces recipient permission.</p>
+          <p>Our design centers on contact people welcome, clear choices about future messages, and a way to withdraw permission. Canal’s current beta focuses on incoming messages; additional outbound features are planned while we work through the necessary approvals and safeguards.</p>
+          <p>We believe communication rules should evolve thoughtfully alongside personal AI—making useful assistance possible without sacrificing anyone’s choice about who reaches them.</p>
+        </section>
+      )}
+      {home && (
+        <section id="basic-faq" className="wrap philosophy" aria-labelledby="basic-faq-title">
+          <h2 id="basic-faq-title">Basic texting, in brief</h2>
+          <div className="faq">
+            {BASIC_FAQS.map((item) => (
+              <details key={item.q} className="faq-item">
+                <summary>{item.q}{item.draft ? " (DRAFT FOR MARK)" : ""}</summary>
+                <p>{item.draft ? "DRAFT FOR MARK: " : ""}{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
       <div className="wrap row">
         <div className="foot-brand"><Logo small /><span>© {new Date().getFullYear()} Watch1Do1 LLC</span></div>
-        <nav aria-label="Legal"><a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="/10dlc">What is 10DLC?</a> <a href={APP_URL}>Sign in</a></nav>
+        <nav aria-label="Legal"><a href="/#our-philosophy">Our Philosophy</a> <a href="/#basic-faq">Basic texting</a> <a href="/sms-terms">SMS Terms</a> <a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="/aup">Acceptable use</a> <a href="/10dlc">What is 10DLC?</a> <a href={APP_URL}>Sign in</a></nav>
       </div>
     </footer>
   );
@@ -292,7 +320,7 @@ export default function App() {
     <>
       <a className="skip" href="#main">Skip to content</a>
       <Header />
-      {path === "/privacy" ? <LegalPageView page="privacy" /> : path === "/terms" ? <LegalPageView page="terms" /> : path === "/10dlc" || path === "/what-is-10dlc" ? <LegalPageView page="10dlc" /> : path === "/test-your-ai" ? <TestYourAi /> : <Home />}
+      {path === "/privacy" ? <LegalPageView page="privacy" /> : path === "/terms" ? <LegalPageView page="terms" /> : path === "/sms-terms" ? <SmsTermsPage /> : path === "/aup" ? <AupPage /> : path === "/10dlc" || path === "/what-is-10dlc" ? <LegalPageView page="10dlc" /> : path === "/test-your-ai" ? <TestYourAi /> : <Home />}
       <Footer />
     </>
   );
