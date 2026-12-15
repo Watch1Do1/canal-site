@@ -13,11 +13,9 @@ export function PlaceholderSection() {
 }
 
 export function LegalPageView({ page }: { page: LegalPage }) {
-  const showPlaceholder = page === "terms";
   return (
     <main id="main" className="wrap legal">
       <article className="legal-body" dangerouslySetInnerHTML={{ __html: pages[page] }} />
-      {showPlaceholder && <PlaceholderSection />}
       <p><a href="/">← Back to home</a></p>
     </main>
   );

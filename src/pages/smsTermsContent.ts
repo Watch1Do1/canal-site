@@ -6,9 +6,10 @@
  */
 export const SMS_TERMS_EFFECTIVE_DATE = "December 4, 2026";
 
-/** Remove this notice and set the effective date to launch day when CANAL_TEXTING_ENABLED is turned on. */
+/** Replaced Dec 15, 2026 with Mark's toll-free verification wording. The effective date stays
+ * December 4, 2026 (Mark: don't re-date the SMS Terms until texting launches). */
 const SMS_TERMS_LAUNCHING_SOON =
-  "Canal's text messages are launching soon. Until then, Canal isn't sending texts from any Canal number. These terms describe how Canal texts will work once they start.";
+  "Canal notification texts start once carrier verification of Canal's toll-free number is complete. These terms apply to all Canal texts.";
 
 export const smsTermsHtml = `
 <h1>Canal SMS Terms</h1>
