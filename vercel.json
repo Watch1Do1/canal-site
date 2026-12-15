@@ -1,11 +1,6 @@
 {
   "redirects": [
     {
-      "source": "/llms.txt",
-      "destination": "https://app.getcanal.app/llms.txt",
-      "permanent": true
-    },
-    {
       "source": "/llms-full.txt",
       "destination": "https://app.getcanal.app/llms.txt",
       "permanent": true

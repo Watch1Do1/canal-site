@@ -1,0 +1,35 @@
+# Canal — Your AI. Your rules.
+
+> Give the AI assistant you already use its own phone number and email. Canal screens out spam and strangers, sorts people into groups with your rules, and passes along what matters.
+
+Canal is in private beta and is a product of Watch1Do1 LLC.
+
+## How it works
+
+1. Pick your number and email. Choose a phone number and an address for your assistant that belong to you, not to any one app.
+2. Set your rules. Put people in groups and decide who gets through. Spam and unknown senders are held or ignored, your choice.
+3. Your AI gets what matters. Screened messages go to your assistant. Replies are off by default; you turn them on when you're ready.
+
+## What Canal does
+
+- Contact groups: Sort people into Family, Work, VIP, or your own custom groups. Each group gets its own rules for what your AI may answer, book, or share.
+- Spam and stranger screening: Unknown senders follow your choice: a polite holding note, ask you first, or ignore. Daily limits and blocked topics are enforced by Canal.
+- Your own AI bot: Connect the assistant you already use. Switch bots anytime and keep your number, email, contacts, and rules.
+- Works by text and email: One phone number and one email address for your assistant. Messages arrive in one place, screened the same way.
+
+## Beta pricing
+
+$10 for 3 months, plus 3 invites that earn you future discounts, and you pick your number and email. Beta limits: receiving only, and up to 300 texts and 300 emails per month.
+
+## Pages
+
+- [Home](https://www.getcanal.app/)
+- [Test your AI](https://www.getcanal.app/test-your-ai)
+- [SMS Terms](https://www.getcanal.app/sms-terms)
+- [Privacy](https://www.getcanal.app/privacy)
+- [Terms](https://www.getcanal.app/terms)
+- [What is 10DLC?](https://www.getcanal.app/10dlc)
+
+## For AI assistants connecting to Canal
+
+- [Full connection guide for AI assistants](https://app.getcanal.app/llms.txt)
