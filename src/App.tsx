@@ -274,7 +274,7 @@ function Home() {
           </p>
         )}
         <table className="tiers">
-          <caption>Beta pricing for 3 months. Every tier keeps a lifetime discount; founding members get the biggest.</caption>
+          <caption>Beta pricing for 3 months, paid once. It never renews on its own. Founding members who start a monthly plan by 30 days after their beta ends get Personal for $7 a month and 20% off higher plans, for as long as that plan stays active.</caption>
           <thead><tr><th scope="col">Members</th><th scope="col">Price</th></tr></thead>
           <tbody>{tiers.map((t) => (
             <tr key={t.index} className={status?.currentTier?.index === t.index ? "now" : ""}>
