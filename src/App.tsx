@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, FormEvent } from "react";
 import { APP_URL, API_BASE } from "./config";
 import { TURNSTILE_SITE_KEY, loadTurnstile } from "./turnstile";
 import { TestYourAi } from "./pages/TestYourAi";
-import { AupPage, LegalPageView } from "./pages/Legal";
+import { LegalPageView } from "./pages/Legal";
 import { SmsTermsPage } from "./pages/SmsTerms";
 import { BASIC_FAQS } from "./basicFaq";
 
@@ -72,7 +72,7 @@ function Footer() {
       )}
       <div className="wrap row">
         <div className="foot-brand"><Logo small /><span>© {new Date().getFullYear()} Watch1Do1 LLC</span></div>
-        <nav aria-label="Legal"><a href="/#our-philosophy">Our Philosophy</a> <a href="/#basic-faq">Basic texting</a> <a href="/sms-terms">SMS Terms</a> <a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="/aup">Acceptable use</a> <a href="/10dlc">What is 10DLC?</a> <a href={APP_URL}>Sign in</a></nav>
+        <nav aria-label="Legal"><a href="/#our-philosophy">Our Philosophy</a> <a href="/#basic-faq">Basic texting</a> <a href="/sms-terms">SMS Terms</a> <a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="/10dlc">What is 10DLC?</a> <a href={APP_URL}>Sign in</a></nav>
       </div>
     </footer>
   );
@@ -320,7 +320,7 @@ export default function App() {
     <>
       <a className="skip" href="#main">Skip to content</a>
       <Header />
-      {path === "/privacy" ? <LegalPageView page="privacy" /> : path === "/terms" ? <LegalPageView page="terms" /> : path === "/sms-terms" ? <SmsTermsPage /> : path === "/aup" ? <AupPage /> : path === "/10dlc" || path === "/what-is-10dlc" ? <LegalPageView page="10dlc" /> : path === "/test-your-ai" ? <TestYourAi /> : <Home />}
+      {path === "/privacy" ? <LegalPageView page="privacy" /> : path === "/terms" ? <LegalPageView page="terms" /> : path === "/sms-terms" ? <SmsTermsPage /> : path === "/10dlc" || path === "/what-is-10dlc" ? <LegalPageView page="10dlc" /> : path === "/test-your-ai" ? <TestYourAi /> : <Home />}
       <Footer />
     </>
   );

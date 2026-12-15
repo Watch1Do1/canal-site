@@ -13,7 +13,7 @@
   ],
   "rewrites": [
     {
-      "source": "/(privacy|terms|sms-terms|aup|10dlc|what-is-10dlc|test-your-ai)",
+      "source": "/(privacy|terms|sms-terms|10dlc|what-is-10dlc|test-your-ai)",
       "destination": "/index.html"
     }
   ],
